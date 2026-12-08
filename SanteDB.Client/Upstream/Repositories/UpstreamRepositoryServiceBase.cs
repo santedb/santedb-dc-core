@@ -153,6 +153,7 @@ namespace SanteDB.Client.Upstream.Repositories
                             client.Requesting += (o, e) => e.AdditionalHeaders.Add("If-None-Match", $"{tm.Tag}");
                             existing = this.MapFromWire(client.Get<TWireFormat>($"{this.GetResourceName()}/{key}")) ?? existing;
                             this.m_adhocCache.Add(lastCheckKey, DateTime.Now, MAX_CACHE_AGE);
+                            this.m_cacheService.Add(existing); // re-add in case of etag change
                         }
                     }
                     else if (versionKey == Guid.Empty)
