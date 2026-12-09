@@ -495,22 +495,29 @@ namespace SanteDB.Client.OAuth
                 // JF - Override URL from OIDC?
                 if(_OverrideDiscoveryDocumentUrls)
                 {
-                    var builder = new UriBuilder(restclient.Description.Endpoint.First().Address);
+                    var myAddress = new Uri(restclient.Description.Endpoint.First().Address);
+                    var builder = new UriBuilder(myAddress);
                     Uri authorizationEndpoint = new Uri(DiscoveryDocument.AuthorizationEndpoint),
                         tokenEndpoint = new Uri(DiscoveryDocument.TokenEndpoint),
                         signoutEndpoint = new Uri(DiscoveryDocument.SignoutEndpoint),
                         keyEndpoint = new Uri(DiscoveryDocument.SigningKeyEndpoint),
                         userInfoEndpoint = new Uri(DiscoveryDocument.UserInfoEndpoint);
 
-                    builder.Path = authorizationEndpoint.AbsolutePath;
+                    // Is there any absolute path difference 
+                    var pathDifference = authorizationEndpoint.AbsolutePath.IndexOf(myAddress.AbsolutePath);
+                    builder.Path = authorizationEndpoint.AbsolutePath.Substring(pathDifference);
                     DiscoveryDocument.AuthorizationEndpoint = builder.ToString();
-                    builder.Path = tokenEndpoint.AbsolutePath;
+                    pathDifference = tokenEndpoint.AbsolutePath.IndexOf(myAddress.AbsolutePath);
+                    builder.Path = tokenEndpoint.AbsolutePath.Substring(pathDifference);
                     DiscoveryDocument.TokenEndpoint = builder.ToString();
-                    builder.Path = signoutEndpoint.AbsolutePath;
+                    pathDifference = signoutEndpoint.AbsolutePath.IndexOf(myAddress.AbsolutePath);
+                    builder.Path = signoutEndpoint.AbsolutePath.Substring(pathDifference);
                     DiscoveryDocument.SignoutEndpoint = builder.ToString();
-                    builder.Path = keyEndpoint.AbsolutePath;
+                    pathDifference = keyEndpoint.AbsolutePath.IndexOf(myAddress.AbsolutePath);
+                    builder.Path = keyEndpoint.AbsolutePath.Substring(pathDifference);
                     DiscoveryDocument.SigningKeyEndpoint = builder.ToString();
-                    builder.Path = userInfoEndpoint.AbsolutePath;
+                    pathDifference = userInfoEndpoint.AbsolutePath.IndexOf(myAddress.AbsolutePath);
+                    builder.Path = userInfoEndpoint.AbsolutePath.Substring(pathDifference);
                     DiscoveryDocument.UserInfoEndpoint = builder.ToString();
                 }
 
