@@ -21,6 +21,7 @@ using SanteDB.Client.UserInterface.Impl;
 using SanteDB.Core.Applets.Services.Impl;
 using SanteDB.Core.Diagnostics.Tracing;
 using SanteDB.Core.Services;
+using SanteDB.Rest.Common.Security;
 using System;
 using System.Linq;
 
@@ -40,7 +41,8 @@ namespace SanteDB.Client
             typeof(UpstreamDiagnosticRepository),
             typeof(RolloverLogManagerService),
             typeof(AppletNotificationTemplateRepository),
-            typeof(AppletDataReferenceResolver)
+            typeof(AppletDataReferenceResolver),
+            typeof(DefaultXsrfTokenProvider)
         };
         private readonly IServiceManager m_serviceManager;
 

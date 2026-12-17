@@ -171,8 +171,12 @@ namespace SanteDB.Client.Rest
                 oauthBehaviors.Add(new RestServiceBehaviorConfiguration(typeof(WebMagicBehavior)));
             }
 #endif 
+            if(hostContextType == SanteDBHostType.Gateway)
+            {
+                apiBehaviors.Add(new RestServiceBehaviorConfiguration(typeof(ApiBrowserXsrfBehavior)));
+            }
 
-            var endpointBehaviors = new List<RestEndpointBehaviorConfiguration>()
+                var endpointBehaviors = new List<RestEndpointBehaviorConfiguration>()
             {
                 new RestEndpointBehaviorConfiguration(typeof(AcceptLanguageEndpointBehavior)),
                 new RestEndpointBehaviorConfiguration(typeof(MessageDispatchFormatterBehavior)),
