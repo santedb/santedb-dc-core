@@ -38,6 +38,7 @@ namespace SanteDB.Client.Upstream
     public class UpstreamEndpointMetadataUtil : UpstreamServiceBase
     {
 
+        [JsonObject("UpstreamServiceCapability")]
         private class UpstreamServiceCapability
         {
             private readonly ResourceCapabilityType[] CAN_WRITE = new[]
@@ -68,7 +69,14 @@ namespace SanteDB.Client.Upstream
                 this.Resource = serviceOption.ResourceType;
                 if(this.Resource == null)
                 {
-                    this.Resource = new ModelSerializationBinder().BindToType(null, serviceOption.ResourceName);
+                    try
+                    {
+                        this.Resource = new ModelSerializationBinder().BindToType(null, serviceOption.ResourceName);
+                    }
+                    catch
+                    {
+
+                    }
                 }
                 this.CanWrite = CAN_WRITE.All(c => serviceOption.Capabilities.Any(s => s.Capability == c));
                 this.CanRead = CAN_READ.All(c => serviceOption.Capabilities.Any(s => s.Capability == c));
@@ -102,8 +110,8 @@ namespace SanteDB.Client.Upstream
         private static readonly object s_lock = new object();
         private static readonly Newtonsoft.Json.JsonSerializerSettings s_SerializerSettings = new Newtonsoft.Json.JsonSerializerSettings
         {
-            TypeNameHandling = Newtonsoft.Json.TypeNameHandling.All,
-            TypeNameAssemblyFormatHandling = Newtonsoft.Json.TypeNameAssemblyFormatHandling.Full,
+            TypeNameHandling = Newtonsoft.Json.TypeNameHandling.Auto,
+            TypeNameAssemblyFormatHandling = Newtonsoft.Json.TypeNameAssemblyFormatHandling.Simple,
             Formatting = Newtonsoft.Json.Formatting.None,
             ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore,
             MaxDepth = 12
